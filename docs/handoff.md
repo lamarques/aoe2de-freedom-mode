@@ -13,3 +13,7 @@ The first phase is technical discovery. Verify current official modding document
 Maintain requirements, decisions, research evidence and a chronological development journal. Present material decisions for maintainer approval. Use small reviewable commits and report what was actually changed, tested and blocked. The maintainer runs Windows/game tests; never claim local execution without evidence.
 
 First deliverable: a discovery report with verified sources, candidate approaches, risks, open questions, and a practical plan for the two independent proofs of concept.
+
+## Current continuation (2026-12-24)
+
+The maintainer approved releasing the practical +10,000 population edition as v1.0.0. The v0.0.2 prototype reached 525/525; v0.0.3 read back 25 → 10,025. The release uses the same effect with version/packaging updates. Preserve remaining test caveats. Start the next independent effort with genuine post-victory continuation (M3); do not conflate it with simulated victory or preventing match termination. See the current release and development journal.

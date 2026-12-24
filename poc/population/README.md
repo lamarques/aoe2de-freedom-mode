@@ -1,10 +1,10 @@
-# Freedom Mode — Population POC 0.0.3
+# Freedom Mode — Population v1.0.0
 
-An experimental locally built data mod for Age of Empires II: Definitive
+A locally built data mod for Age of Empires II: Definitive
 Edition, Windows Steam, offline single-player. Version 0.0.2 reached
 525/525 in a real game on build 188329 (configured limit 25, effect +500).
-Version 0.0.3 uses the same engine effect with a +10,000 increment, as
-requested by the maintainer. For a configured cap of 500, the target is
+Version 1.0.0 packages the v0.0.3 engine effect unchanged, with updated
+version labels and start/remove/status launchers. For a configured cap of 500, the target is
 10,500. A real v0.0.3 game configured at 25 has reported an immediate
 cap readback of 10,025; actual high-population production is not yet verified. It is a practical
 finite expansion, **not** mathematically unlimited population. Housing,
@@ -15,23 +15,23 @@ still separate and unimplemented.
 
 1. Finish or save your current match, then close AoE2DE. Use Windows, not
    WSL. Python 3.9+ is required (no third-party dependencies).
-2. Extract this version of the source or clone the branch. Double-click
-   `poc/population/install.cmd` (or run `py -3 install.py` in that folder).
+2. Extract the release ZIP. Double-click `install.cmd` in the root
+   folder (or run `py -3 install.py` in `poc/population`).
    Select the installed Steam game folder and existing numeric profile
    if asked, then confirm with `y`. For Steam, use the numeric Steam
    profile rather than the `0` profile when applicable.
 3. Start the game offline. Disable other mods, including all preceding
    Freedom Mode POCs, in the Mods manager. Enable **Freedom Mode -
-   Population v0.0.3** in the local mods list.
+   Population v1.0.0** in the local mods list.
 4. Start a **new** single-player standard skirmish with the human in slot
    1. Select the new Data Mod, configure the population ceiling to 500,
    build houses, and train units normally. Do not select this mod in
    multiplayer; there is no programmatic offline guard yet.
 5. At match start, capture the chat diagnostics. Expected:
-   - `FM v0.0.3: active for P1`
-   - `FM v0.0.3: cap before = 500`
-   - `FM v0.0.3: cap after = 10500`
-   - `FM v0.0.3: delayed cap = 10500`
+   - `FM v1.0.0: active for P1`
+   - `FM v1.0.0: cap before = 500`
+   - `FM v1.0.0: cap after = 10500`
+   - `FM v1.0.0: delayed cap = 10500`
 6. Build sufficient houses to raise the housing ceiling above 500 and
    confirm normal units can still be trained past 500. If the game
    supports a larger practical population, continue at a comfortable
@@ -58,8 +58,8 @@ unchanged and appending the original Freedom Mode XS fragment to a local
 copy of Effects.xs. It does not modify the original game files. Local
 hashes are recorded in the ownership marker. Do not share the generated
 folder, DAT, or modified Effects.xs. Only project scripts and
-documentation may be distributed. A new local folder is used for each
-prototype, so the previous working v0.0.2 remains available.
+documentation may be distributed. A versioned local folder is used; earlier prototype installations remain
+available but should be disabled.
 
 ## Evidence and limitations
 
@@ -78,19 +78,18 @@ It is intended for fresh vanilla-like skirmishes and is not a general
 save/load idempotence guarantee. A post-effect read and a delayed read
 remain in the script. No fixed large-population stress test is claimed.
 
+The release keeps the v0.0.3 engine effect and control flow, changing version labels and packaging only. Its own Windows/game execution is still unverified.
+
 ## Disable and uninstall
 
 Select the default Data Mod, disable this version in the Mods manager,
-exit the game and restart. Then from the same version of the prototype:
-
-```powershell
-py -3 install.py uninstall
-```
+exit the game and restart. Then double-click `uninstall.cmd` at the root of the extracted release.
+Use `status.cmd` to inspect the installed version.
 
 Confirm the numeric profile and removal. The installer refuses removal
 if local files or metadata have changed. In that case use the Mods
-manager or manually move only the `FreedomMode-Population-POC-v3` folder
-outside `mods/local` after exiting the game. The v0.0.1 and v0.0.2
+manager or manually move only the `FreedomMode-Population-v1.0.0` folder
+outside `mods/local` after exiting the game. All prior prototype
 folders and original game files remain untouched. Rebuild from new local
 game data after a game update; do not reuse an old DAT.
 
@@ -101,7 +100,7 @@ python -m unittest discover -s tests -p test_population_installer.py -v
 ```
 
 All 13 synthetic filesystem tests passed, including preservation of
-both previous mods, copying/preserving source bytes, safe removal,
+all three previous prototypes, copying/preserving source bytes, safe removal,
 overwrite/modified/foreign/extra-file refusal, missing source, duplicate
 fragment, UTF-16 preservation, alternate root and numeric profile
 checks. These tests check packaging and the presence of the intended

@@ -18,3 +18,7 @@ M2 and M3 can be investigated independently. Do not claim a milestone complete w
 - M1: target build identified as 188329; technical research and remaining limitations documented.
 - M2: v0.0.2 reached 525/525 in an actual offline skirmish. v0.0.3 immediate readback confirmed +10,000 (25 -> 10,025). Effective production at this larger ceiling, vanilla-disable regression and save/load remain open. Do not mark M2 complete yet.
 - M3: genuine post-victory continuation still unresolved; investigate independently.
+
+## Population-only v1.0.0 scope
+
+The maintainer requested a release of the +10,000 population edition. Package this edition independently from M3. Do not infer that high-population stress tests, saved games, vanilla-disable regression, or the full two-feature M4/M5 scope have been completed.

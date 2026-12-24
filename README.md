@@ -2,35 +2,43 @@
 
 **Build without limits. Play beyond victory.**
 
-An independent, open-source project for Age of Empires II: Definitive Edition, designed to remove two restrictions from offline single-player gameplay while preserving the original experience.
+An unofficial MIT-licensed open-source mod for Age of Empires II: Definitive Edition, Windows Steam, **offline single-player only**.
 
-## Planned features
+## Population edition — v1.0.0
 
-- **Unlimited population:** remove the fixed population ceiling, subject to engine and hardware limits.
-- **Beyond victory:** after defeating all opponents and receiving victory confirmation, optionally continue controlling units, building, exploring and destroying remaining structures. End the session whenever desired.
-- Independent feature toggles; disabled features must preserve vanilla behavior.
+Adds **10,000 population spaces** to the configured population limit for the human in player slot 1. For example, 500 becomes a target of 10,500. Houses remain necessary; the mod does not intentionally change unit costs, civilizations, AI, resources or victory rules.
 
-## Status
+This is the first population-only edition, approved by the maintainer for recreational use. On game build 188329, the +500 prototype reached 525/525 and the +10,000 prototype reported 25 → 10,025 in the game. Actual production at 10,025, save/load and other builds have not been validated. The edition retains the tested effect, not a claim of literally unlimited units.
 
-Pre-alpha / technical discovery. An [experimental population POC and local installer](poc/population/README.md) are available for maintainer testing. No game build is confirmed and neither feature is validated in the game. No public release exists. Initial target: Windows, Steam edition, offline single-player skirmishes.
+## Install
+
+1. Download and extract the [release ZIP](https://github.com/lamarques/aoe2de-freedom-mode/releases).
+2. Close AoE2DE. Install Python 3.9 or newer if necessary.
+3. Double-click `install.cmd`. Select your Steam game and numeric profile folders if prompted. Confirm locally.
+4. Start AoE2DE offline. Disable earlier prototypes and select **Freedom Mode - Population v1.0.0** in the Data Mod picker for a **new** standard single-player match (human in slot 1).
+5. Check the initialization messages and keep playing normally. Build houses as needed.
+
+To disable, choose the default Data Mod. Close the game and run `uninstall.cmd` to remove the owned local copy, or `status.cmd` to inspect installation. See the [installation and compatibility guide](poc/population/README.md) for details and safety limitations. Never upload or redistribute the generated local game-data folder.
+
+## Roadmap
+
+- Population expansion: first edition available; remaining validation and compatibility work tracked in the [roadmap](docs/roadmap.md).
+- Beyond victory: genuinely continue the same simulation after an acknowledged victory. **Not included in v1.0.0.**
 
 ## Documentation
 
+- [Changelog](CHANGELOG.md)
 - [Product requirements](docs/requirements.md)
-- [Research plan](research/README.md)
-- [Architecture and decision log](docs/architecture.md)
+- [Technical discovery](research/m1-technical-discovery.md)
+- [Architecture decisions](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
-- [Manual acceptance tests](tests/README.md)
+- [Acceptance tests](tests/README.md)
 - [Development journal](docs/development-log.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [Project handoff](docs/handoff.md)
 
-## Development
-
-The implementation language, extension mechanism and packaging are not yet selected. Prefer documented game modding mechanisms; validate feasibility before introducing additional dependencies. See the research plan for the first experiments.
-
 ## License and affiliation
 
-Original project code and documentation are licensed under the [MIT License](LICENSE). Third-party material retains its own license. Do not distribute proprietary game files. This is an unofficial fan project, not affiliated with or endorsed by Microsoft, Xbox Game Studios or World's Edge. Age of Empires is a trademark of its respective owner.
+Original code and documentation are under the [MIT License](LICENSE). The installer builds a private local Data Mod from the game already installed on your PC. No game binaries, DAT files, or other proprietary assets are distributed. This is an independent fan project, not affiliated with or endorsed by Microsoft, Xbox Game Studios or World's Edge. Age of Empires is a trademark of its respective owner.
 
-Offline single-player only. Competitive multiplayer, anti-cheat bypass and online advantage are out of scope.
+Competitive multiplayer, anti-cheat bypass and online advantages are out of scope.

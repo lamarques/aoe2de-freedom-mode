@@ -73,5 +73,5 @@ __pycache__/
 *.dat
 *.aoe2scenario
 *.aoe2spgame
-FreedomMode-Population-POC*/
+FreedomMode-Population*/
 .freedom-staging-*/

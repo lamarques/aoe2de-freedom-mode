@@ -46,3 +46,9 @@
 
 - Maintainer screenshot of the newly installed v0.0.3 shows `FM v0.0.3: active for P1`, `cap before = 25`, `cap after = 10025` and HUD 12/15 in the Dark Age. This confirms immediate resource 32 readback of the requested +10,000 effect on the target build. The 12/15 HUD is consistent with the initial housing capacity; it does not itself establish a high effective production ceiling.
 - Delayed readback, actual unit production past 525 in v0.0.3, save/load persistence, and high-population performance remain open. No need to train 10,025 units just to check the effect; a practical test should exceed the previously observed 525 ceiling and verify normal housing and training. Continue M3 investigation independently; no claim of post-victory implementation.
+
+## 2026-12-24 — Population edition v1.0.0 preparation
+
+- Maintainer asked to finalize the population mod and publish a release. Scope is +10,000 spaces for P1 in an offline Windows Steam skirmish; beyond-victory remains for a separate future effort.
+- Kept v0.0.3 XS effect and control flow, updated version labels and local mod identity, added root Windows install/uninstall/status launchers, README, changelog, compatibility notes and decision record.
+- All 13 synthetic installer tests passed, including preservation of all three earlier prototypes. No additional in-game run of v1.0.0 was performed; the v0.0.2 production and v0.0.3 immediate readback observations remain the available runtime evidence. A full high-population test, save/load, other builds and M3 remain open.

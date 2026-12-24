@@ -1,7 +1,7 @@
 """Build a private, disposable local AoE2DE data mod from an installed game.
 
 No third-party libraries or proprietary files are bundled. Tested packaging
-with synthetic game fixtures; in-game loading remains an experiment.
+with synthetic game fixtures; the effect was observed on game build 188329.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 
-MOD_NAME = "FreedomMode-Population-POC-v3"
+MOD_NAME = "FreedomMode-Population-v1.0.0"
 MARKER = "freedom-mode.local.json"
 FRAGMENT = Path(__file__).with_name("freedom_population.xs")
 PROJECT = "aoe2de-freedom-mode"
@@ -24,7 +24,7 @@ DAT_NAME = "empires2_x2_p1.dat"
 EFFECTS_REL = Path("resources", "_common", "xs", "Effects.xs")
 DAT_REL = Path("resources", "_common", "dat", DAT_NAME)
 FILES = ("info.json", EFFECTS_REL.as_posix(), DAT_REL.as_posix())
-VERSION = "0.0.3-poc"
+VERSION = "1.0.0"
 
 
 def sha256(path: Path) -> str:
@@ -161,7 +161,7 @@ def install(game_root: Path, profile: Path, *, fragment: str | None = None) -> P
         raise ValueError("Mod target must not be within the installed game data.")
     target = parent / MOD_NAME
     if target.exists() or target.is_symlink():
-        raise ValueError("Mod folder already exists. Disable/remove the prior POC first.")
+        raise ValueError("Mod folder already exists. Disable and uninstall this version first.")
     source_xs = data_root / EFFECTS_REL
     source_dat = data_root / DAT_REL
     fragment = FRAGMENT.read_text(encoding="utf-8") if fragment is None else fragment
@@ -182,8 +182,8 @@ def install(game_root: Path, profile: Path, *, fragment: str | None = None) -> P
         if sha256(source_xs) != source_hashes["Effects.xs"]:
             raise ValueError("Source Effects.xs changed while copying; retry after Steam finishes updating.")
         info = {"Author": "Freedom Mode (local build)", "CacheStatus": 0,
-                "Title": "Freedom Mode - Population v0.0.3",
-                "Description": "Experimental +10000 population cap for player 1. Offline skirmish only. Do not upload."}
+                "Title": "Freedom Mode - Population v1.0.0",
+                "Description": "Adds 10000 to the configured population cap for player 1. Offline skirmish only. Do not upload."}
         (stage / "info.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
         marker = {"project": PROJECT, "version": VERSION, "source_sha256": source_hashes,
                   "files": {name: sha256(stage / name) for name in FILES}}
@@ -233,7 +233,7 @@ def uninstall(profile: Path) -> Path:
 def status(profile: Path) -> None:
     target = mod_parent(profile) / MOD_NAME
     if not target.exists():
-        print("Population POC is not installed.")
+        print("Freedom Mode Population v1.0.0 is not installed.")
         return
     marker = manifest_for(target)
     print(f"Installed: {target}\nVersion: {marker['version']}")
@@ -264,14 +264,14 @@ def main() -> int:
             print(f"Removed: {uninstall(profile)}")
         else:
             game = args.game_dir or pick_path(steam_install_candidates(), "Steam game folder")
-            print("EXPERIMENTAL: close the game; never use this mod online.")
+            print("Offline single-player only. Close the game before installing.")
             print("This creates a private local copy of game data; do not upload or publish it.")
-            if input("Install the population POC locally? [y/N]: ").strip().lower() != "y":
+            if input("Install Freedom Mode Population v1.0.0 locally? [y/N]: ").strip().lower() != "y":
                 print("Cancelled.")
                 return 0
             print(f"Installed: {install(game, profile)}")
-            print("Disable all previous Freedom Mode POCs in the game Mods manager.")
-            print("Start the game OFFLINE, then select Freedom Mode - Population v0.0.3 as Data Mod.")
+            print("Disable all previous Freedom Mode versions in the game Mods manager.")
+            print("Start the game OFFLINE, then select Freedom Mode - Population v1.0.0 as Data Mod.")
             print("Use player slot 1. If the marker is absent or normal gameplay breaks, disable the mod.")
         return 0
     except (OSError, ValueError, UnicodeError, subprocess.SubprocessError, EOFError) as error:
