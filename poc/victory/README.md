@@ -21,9 +21,13 @@ The observer contains no gameplay writes or forced victory effects.
 ## Test A — quick startup check only
 
 1. Close AoE2DE, extract the branch ZIP and ensure Python 3.9+ is installed.
-2. Double-click `poc/victory/install.cmd` (not the root population
-   installer). Select the actual numeric profile and game folder.
-3. Start AoE2DE offline. Disable v0.0.1, Population v1.0.0 and unrelated
+2. Double-click `install-victory.cmd` in the extracted root folder (not
+   `install.cmd`, which installs the population edition). Select the same
+   numeric Steam profile used by the population mod and the game folder.
+   Verify the console prints `Installed: ...FreedomMode-Victory-Observer-v0.0.2`.
+   If installation is uncertain, run `status-victory.cmd`.
+3. Start AoE2DE offline. In the Mods manager, enable the installed local
+   Victory Observer v0.0.2, disable v0.0.1, Population v1.0.0 and unrelated
    mods; select **Freedom Mode - Victory Observer v0.0.2** in the Data Mod
    picker for a new standard game.
 4. Use human P1 vs genuine enemy AI P2, different teams, conquest victory.
@@ -62,7 +66,7 @@ observer still runs. Missing chat alone is not proof.
 ## Uninstall and safety
 
 Disable this mod, choose the default Data Mod, and close the game. Run
-`poc/victory/uninstall.cmd` from the same downloaded version. Automatic
+`uninstall-victory.cmd` from the same downloaded version. Automatic
 removal is restricted to the verified local folder
 `FreedomMode-Victory-Observer-v0.0.2`; if files changed, remove only that
 folder manually after closing the game. Previous observers, population
