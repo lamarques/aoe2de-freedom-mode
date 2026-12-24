@@ -15,3 +15,7 @@ All cases are planned, not executed. Use offline single-player skirmishes on a r
 | T09 | Uninstall/disable | Original behavior restored; installation and user saves intact. |
 
 For each execution record game build, mod revision, setup, steps, expected/actual behavior, evidence and pass/fail/blocked. Do not mark a case passed without actual execution.
+
+## Discovery experiments
+
+See [M1 reproducible experiment plan](m1-experiment-plan.md) for environment identification, vanilla controls, and independent population/victory diagnostic experiments. These are proposed discovery cases; no test has been executed and existing acceptance criteria are unchanged.
