@@ -36,23 +36,23 @@ class VictoryInstallerTests(unittest.TestCase):
         self.assertTrue(compiled.startswith(self.original))
         self.assertIn(b"rule freedomModeVictoryObserver", compiled)
         self.assertIn(b"xsGetGameTime()", compiled)
-        self.assertIn(b"xsGetTurn()", compiled)
+        self.assertIn(b"FMV v0.0.2: observer loaded", compiled)
         self.assertIn(b"xsGetPlayerInGame(2)", compiled)
         self.assertNotIn(b"xsEffectAmount(", compiled)
         self.assertNotIn(b"xsDeclareVictory(", compiled)
         self.assertEqual((self.target / installer.DAT_REL).read_bytes(), self.dat.read_bytes())
         self.assertEqual(self.script.read_bytes(), self.original)
         self.assertEqual(installer.manifest_for(self.target)["files"].keys(), set(installer.FILES))
-        self.assertEqual(installer.manifest_for(self.target)["version"], "0.0.1-victory-observer")
+        self.assertEqual(installer.manifest_for(self.target)["version"], "0.0.2-victory-observer")
 
     def test_observer_leaves_population_mods_intact(self):
-        previous_versions = ["FreedomMode-Population-POC", "FreedomMode-Population-POC-v2", "FreedomMode-Population-POC-v3", "FreedomMode-Population-v1.0.0"]
+        previous_versions = ["FreedomMode-Population-POC", "FreedomMode-Population-POC-v2", "FreedomMode-Population-POC-v3", "FreedomMode-Population-v1.0.0", "FreedomMode-Victory-Observer-v0.0.1"]
         for name in previous_versions:
             previous = self.target.parent / name
             previous.mkdir(parents=True)
             (previous / "sentinel.txt").write_text(name)
         installer.install(self.game, self.profile)
-        self.assertIn("Victory Observer v0.0.1", (self.target / "info.json").read_text())
+        self.assertIn("Victory Observer v0.0.2", (self.target / "info.json").read_text())
         installer.uninstall(self.profile)
         for name in previous_versions:
             self.assertEqual((self.target.parent / name / "sentinel.txt").read_text(), name)
@@ -63,7 +63,7 @@ class VictoryInstallerTests(unittest.TestCase):
         actual = set(re.findall(r"\b(xs[A-Za-z0-9_]+)\s*\(", code))
         self.assertEqual(actual, {
             "xsGetNumPlayers", "xsGetPlayerInGame", "xsChatData",
-            "xsGetGameTime", "xsGetTurn", "xsDisableSelf",
+            "xsGetGameTime", "xsDisableSelf",
         })
 
     def test_refuses_existing_victory_fragment(self):

@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 
-MOD_NAME = "FreedomMode-Victory-Observer-v0.0.1"
+MOD_NAME = "FreedomMode-Victory-Observer-v0.0.2"
 MARKER = "freedom-mode.local.json"
 FRAGMENT = Path(__file__).with_name("freedom_victory_observer.xs")
 PROJECT = "aoe2de-freedom-mode"
@@ -24,7 +24,7 @@ DAT_NAME = "empires2_x2_p1.dat"
 EFFECTS_REL = Path("resources", "_common", "xs", "Effects.xs")
 DAT_REL = Path("resources", "_common", "dat", DAT_NAME)
 FILES = ("info.json", EFFECTS_REL.as_posix(), DAT_REL.as_posix())
-VERSION = "0.0.1-victory-observer"
+VERSION = "0.0.2-victory-observer"
 
 
 def sha256(path: Path) -> str:
@@ -182,7 +182,7 @@ def install(game_root: Path, profile: Path, *, fragment: str | None = None) -> P
         if sha256(source_xs) != source_hashes["Effects.xs"]:
             raise ValueError("Source Effects.xs changed while copying; retry after Steam finishes updating.")
         info = {"Author": "Freedom Mode (local build)", "CacheStatus": 0,
-                "Title": "Freedom Mode - Victory Observer v0.0.1",
+                "Title": "Freedom Mode - Victory Observer v0.0.2",
                 "Description": "Read-only victory lifecycle diagnostic for offline P1 vs P2 skirmish. No changes to gameplay. Do not upload."}
         (stage / "info.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
         marker = {"project": PROJECT, "version": VERSION, "source_sha256": source_hashes,
@@ -270,9 +270,9 @@ def main() -> int:
                 print("Cancelled.")
                 return 0
             print(f"Installed: {install(game, profile)}")
-            print("Disable the population mod and any other data mods for an isolated test.")
-            print("Start the game OFFLINE, then select Freedom Mode - Victory Observer v0.0.1 as Data Mod.")
-            print("Use P1 human vs P2 AI, conquest victory. Capture the FMV chat and actual victory UI.")
+            print("Disable the previous Victory Observer, the population mod and any other data mods for an isolated test.")
+            print("Start the game OFFLINE, then select Freedom Mode - Victory Observer v0.0.2 as Data Mod.")
+            print("Use P1 human vs P2 AI. First confirm the FMV v0.0.2: observer loaded message.")
         return 0
     except (OSError, ValueError, UnicodeError, subprocess.SubprocessError, EOFError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
