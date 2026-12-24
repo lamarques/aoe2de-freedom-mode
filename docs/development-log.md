@@ -58,3 +58,43 @@
 ## 2026-12-24 — Population edition v1.0.0 published
 
 - GitHub Actions run [51600148100](https://github.com/lamarques/aoe2de-freedom-mode/actions/runs/51600148100) succeeded. The public non-prerelease [v1.0.0](https://github.com/lamarques/aoe2de-freedom-mode/releases/tag/v1.0.0) contains the allowlisted installation ZIP and SHA256SUMS.txt. This distribution milestone is specific to the population-only edition; full M2/M3/M4 acceptance and high-population stress testing are not claimed.
+
+## 2026-12-24 — M3 victory lifecycle investigation
+
+- Maintainer asked to proceed independently with genuine post-victory continuation. The published population edition and main remain unchanged by the diagnostic branch.
+- Rechecked developer XS reference and update 153015, 177723, 185872, 188329. Player activity, game time and engine turn can be observed. No documented operation was identified to continue a normal skirmish after acknowledged victory; the new sandbox-mode query is not a setter. The victory declaration function is not a resume API.
+- Created independent read-only Victory Observer v0.0.1, based on the proven local Data Mod packaging mechanism. It emits status bits, seconds, engine turn and invocation counter. No victory/player-state writes, population effect, AI change, executable modification or proprietary game-data distribution. Uses known slots P1/P2, with two-player startup guard.
+- Passed 28 synthetic installer/static tests: 13 population regressions and 15 observer checks. No actual XS compilation or game execution of the observer yet. Maintainer should install separately and record natural victory UI, before/after samples and whether move/build/train orders finish. M3 remains in progress; no continuation capability claimed.
+
+## 2026-12-24 — M3 first natural victory observation
+
+- Maintainer won the offline 1v1 match by genuine AI resignation. Screenshot shows the enemy resignation and a remaining enemy building. Maintainer confirmed returning to the map but could not issue movement/other orders. No genuine post-victory continuation was achieved.
+- Maintainer did not notice FMV v0.0.1 messages; screenshot contains no observer marker. Consequently the actual observer execution, final callbacks, time progression and root cause are unconfirmed. It is not valid to infer that XS execution stopped merely from the absent marker.
+- Rechecked public modding documentation; still no documented resume API for a normal ended skirmish. The next isolated diagnostic uses the proven population startup pattern, removes the player-count startup gate and engine-turn call, and reports frequent status/time heartbeats. v0.0.2 is packaged in its own folder with 28 passing synthetic tests. First test only startup for 10–20 seconds; no repeat full match until the observer is confirmed. Neither v0.0.2 nor genuine continuation has been runtime-validated. Population v1.0.0 is untouched.
+
+## 2026-12-24 — Observer selection issue
+
+- Maintainer screenshot confirms Population v1.0.0 runtime initialization (cap 25 -> 10,025); no Victory Observer marker. A subsequent screenshot of the Data Mod selector shows only Default and Population, not Victory Observer. Therefore the v0.0.2 observer runtime test has not been established. The reason may be the wrong installer, numeric profile or mod enablement; none is assumed proven.
+- Added clearly named root install/status/uninstall launchers for Victory Observer, retaining existing population launchers. Confirm exact local folder and enable the observer in the Mods manager, then perform the short startup test only.
+
+## 2026-12-24 — Victory Observer v0.0.2 startup validated
+
+- Maintainer screenshots confirm that both Population v1.0.0 and Victory Observer v0.0.2 are installed, and that the Victory Observer is selectable as a separate Data Mod.
+- Actual game chat shows `FMV v0.0.2: observer loaded for P1`, `player count = 2`, heartbeat 6 at game second 30, heartbeat 7 at second 35, and `active-player bits = 3`. The observer therefore initializes and runs repeatedly within a normal offline 1v1 match on build 188329. The screenshot at 35 seconds shows the game manually paused. Population HUD is 21/25, consistent with the isolated observer rather than the population expansion.
+- Next: resume the same match, defeat the genuine AI normally, capture victory and return-to-map UI, and compare last visible heartbeat/time and movement/construction/training acceptance after waiting. Post-victory callback execution and genuine continuation remain unverified.
+
+## 2026-12-24 — Natural victory test with validated observer
+
+- The maintainer completed the offline 1v1 conquest test with Victory Observer v0.0.2 confirmed running before victory. Original victory UI and return-to-map were observed, with the opponent crossed out and a remaining opponent structure. Selected human units did not move after commands; the maintainer confirmed no further movement. No fresh FMV message is visible in the returned-map screenshots. Exact engine state, scheduler behavior and elapsed game time are not proven by those screenshots; construction and training were not separately established.
+- FR-002 failed on this test. The observer is read-only, not a resume implementation. No more full matches are required for this version. No documented XS resume operation was identified. M3 remains open, with the supported XS route blocked; do not label the feature complete or publish a victory release.
+- Next investigation: read-only UI descriptor discovery on the exact installed build (E22). Review WidgetUI/WPFG action bindings and distinguish visual elements from actual engine lifecycle controls. The documented sandbox XS query does not enable the mode. No file modifications or executable/process inspection; native integration remains deferred under ADR-003. Population v1.0.0 and main remain untouched.
+
+## 2026-12-24 — E22 initial WidgetUI discovery
+
+- The maintainer identified and supplied the two relevant local dialog descriptors privately. Both parsed successfully; every nested widget/key was inspected, without changes. `DialogEndGame` contains `ButtonSpectate` (return to map) and `ButtonLeave`; `DialogIngameMenu` declares only `ButtonClose`. No explicit resume action, event binding, script or handler is declared in either descriptor. A native name-to-handler mapping is a hypothesis, not a verified implementation detail.
+- No supported resume operation has been identified. Perform the targeted descriptor cross-reference described in E22 before ruling out the current UI path. Do not modify the original files, send them to the repository, publish a cosmetic mod, or repeat victory tests without a plausible mechanism. M3 remains open; population release stays independent.
+
+## 2026-12-24 — E22 targeted UI search completed
+
+- The maintainer ran the content cross-reference. Visible WidgetUI matches were spectator controls and return-to-map localization references. No searched resume/continue/sandbox identifiers were shown. Root-level `wpfg` was absent, generating a harmless read-only path error. Some rows were truncated; do not infer uninspected contents. No original game data or screenshots distributed.
+- The examined UI path and documented XS route lack an identified continuation operation. M3 remains blocked pending support/architecture clarification (FR-002 not met); exact native behavior and feasibility remain unknown. Prepared a developer-guidance question and next decision gate in `research/m3-next-gate.md`, not submitted. Native integration remains deferred; no security bypass or game executable changes. No additional gameplay test requested. Population v1.0.0 remains unaffected.
