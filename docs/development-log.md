@@ -93,3 +93,8 @@
 
 - The maintainer identified and supplied the two relevant local dialog descriptors privately. Both parsed successfully; every nested widget/key was inspected, without changes. `DialogEndGame` contains `ButtonSpectate` (return to map) and `ButtonLeave`; `DialogIngameMenu` declares only `ButtonClose`. No explicit resume action, event binding, script or handler is declared in either descriptor. A native name-to-handler mapping is a hypothesis, not a verified implementation detail.
 - No supported resume operation has been identified. Perform the targeted descriptor cross-reference described in E22 before ruling out the current UI path. Do not modify the original files, send them to the repository, publish a cosmetic mod, or repeat victory tests without a plausible mechanism. M3 remains open; population release stays independent.
+
+## 2026-12-24 — E22 targeted UI search completed
+
+- The maintainer ran the content cross-reference. Visible WidgetUI matches were spectator controls and return-to-map localization references. No searched resume/continue/sandbox identifiers were shown. Root-level `wpfg` was absent, generating a harmless read-only path error. Some rows were truncated; do not infer uninspected contents. No original game data or screenshots distributed.
+- The examined UI path and documented XS route lack an identified continuation operation. M3 remains blocked pending support/architecture clarification (FR-002 not met); exact native behavior and feasibility remain unknown. Prepared a developer-guidance question and next decision gate in `research/m3-next-gate.md`, not submitted. Native integration remains deferred; no security bypass or game executable changes. No additional gameplay test requested. Population v1.0.0 remains unaffected.

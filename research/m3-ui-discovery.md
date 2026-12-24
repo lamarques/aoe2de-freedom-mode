@@ -105,3 +105,31 @@ spectator/exit paths or unrelated uses, document the limitation and
 request developer guidance about a supported post-victory lifecycle
 hook. This search is heuristic rather than a proof that no such
 interface exists; it has not yet been run on the target build.
+
+## E22 completion — targeted cross-reference result (2026-12-24)
+
+The maintainer executed the targeted identifier search on the installed
+Windows Steam build. The `widgetui` search returned only
+spectator-related identifiers (including `ButtonSpectate`,
+`ButtonSpectateGame`, and `ButtonSpectateCA`) and return-to-map
+localization references. The original end-game dialog and achievements,
+load-game, and other screen descriptors were among the results.
+No matches for the searched resume/continue/sandbox identifiers were
+visible. Some filename/line columns were truncated by the PowerShell
+table, so do not infer exact contents of uninspected widgets.
+
+The command also reported that the root-level `wpfg` directory did not
+exist on this installation. This did not prevent the observed
+`widgetui` results and did not modify any files. The absence is specific
+to the tested directory, not proof of absence of all other UI resources.
+The original command should check directory existence before scanning.
+
+**Disposition:** No viable continuation action was found in the
+examined JSONs or targeted UI cross-references. E22 is complete as a
+bounded read-only investigation; the UI-based continuation route is
+blocked on current evidence. This is not an exhaustive search of all
+game internals and does not prove that a native capability cannot exist.
+Do not ship a visual-only button or ask for more full matches for this
+diagnostic.
+
+Next gate: [developer guidance and native feasibility](m3-next-gate.md).

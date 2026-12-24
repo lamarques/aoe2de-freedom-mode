@@ -133,3 +133,7 @@ seek developer documentation/support before proposing a new architecture.
 ## E22 initial result — spectator control, no explicit resume binding
 
 Maintainer-provided local JSON inspection established that the return-to-map button is named `ButtonSpectate`, not a resume operation. Both victory and in-game-menu descriptors contain layout/visual state definitions but no explicit lifecycle action bindings; native handler ownership is an inference, not proven. See [E22 findings and final targeted cross-reference](m3-ui-discovery.md). No proprietary files are redistributed. No new playable code or repeat match is justified until a supported engine action is identified.
+
+## E22 final cross-reference and disposition
+
+Targeted installed-build WidgetUI search shows spectator and return-to-map references only; no visible resume/continue/sandbox identifiers. Root-level `wpfg` does not exist on the tested installation (the command reported an error for that path). Search results do not prove absence of every possible internal interface. Supported XS and examined UI routes are blocked on current evidence; FR-002 is still unmet. [Next gate: developer guidance and native feasibility](m3-next-gate.md). No additional match or modification is warranted until a plausible supported mechanism exists.
