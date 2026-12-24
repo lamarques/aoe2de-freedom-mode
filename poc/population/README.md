@@ -5,7 +5,8 @@ Edition, Windows Steam, offline single-player. Version 0.0.2 reached
 525/525 in a real game on build 188329 (configured limit 25, effect +500).
 Version 0.0.3 uses the same engine effect with a +10,000 increment, as
 requested by the maintainer. For a configured cap of 500, the target is
-10,500; this magnitude is not yet verified in the game. It is a practical
+10,500. A real v0.0.3 game configured at 25 has reported an immediate
+cap readback of 10,025; actual high-population production is not yet verified. It is a practical
 finite expansion, **not** mathematically unlimited population. Housing,
 unit costs, and AI data are not changed. Post-victory continuation is
 still separate and unimplemented.
@@ -66,7 +67,7 @@ prototype, so the previous working v0.0.2 remains available.
 | --- | --- |
 | v0.0.1 | Failed at 500/500; script execution unknown. |
 | v0.0.2 | Maintainer screenshots show rule active, resource 32 before 25, after 525, delayed 525, and later HUD 525/525. Confirmed this supported effect path can exceed the conventional 500 ceiling on build 188329. |
-| v0.0.3 | Intends to add 10,000 to the initialized resource 32 using the same effect. Larger magnitude, save/load, civilization variations, actual housing behavior, AI isolation and performance are not fully validated. |
+| v0.0.3 | Maintainer screenshot confirms script active, cap 25 -> 10,025 and initial HUD 12/15. Delayed readback, actual production beyond 525, save/load, civilization variations, housing behavior, AI isolation and performance remain to be tested. |
 
 The v0.0.1 and v0.0.2 guard used a threshold of 500; the reported v0.0.2
 initial value of 25 demonstrates that a configured cap is already

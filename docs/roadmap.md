@@ -12,3 +12,9 @@ No release dates or feasibility guarantees.
 | M5 | Distribution | Reversible installation, documentation, licensing review and versioned release. |
 
 M2 and M3 can be investigated independently. Do not claim a milestone complete without recorded evidence and maintainer review.
+
+## Current evidence (2026-12-24)
+
+- M1: target build identified as 188329; technical research and remaining limitations documented.
+- M2: v0.0.2 reached 525/525 in an actual offline skirmish. v0.0.3 immediate readback confirmed +10,000 (25 -> 10,025). Effective production at this larger ceiling, vanilla-disable regression and save/load remain open. Do not mark M2 complete yet.
+- M3: genuine post-victory continuation still unresolved; investigate independently.
