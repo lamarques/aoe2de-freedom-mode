@@ -30,3 +30,7 @@ Preserve the normal Age of Empires II: Definitive Edition match and allow additi
 - Should houses remain necessary, with an expandable population ceiling, or should housing constraints also be removed? Prefer retaining vanilla housing provision until decided by the maintainer.
 - Should the population feature affect AI as well? Initial proposal: local player only.
 - Exact behavior of victory UI, achievements, statistics and saved games must be investigated. Do not claim compatibility before testing.
+
+## Population edition decision (2026-12-24)
+
+The maintainer accepted a practical fixed increment of +10,000 as sufficient for recreational use and requested the population edition be released. This is the v1.0.0 scope, not a literal removal of every engine limit. Keep housing provision and target the human in slot 1. Full post-victory continuation remains independent and is not part of this release; other builds, save/load and extreme population are unverified.

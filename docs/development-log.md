@@ -17,3 +17,38 @@
 - Found an upstream AoE2ScenarioParser license discrepancy (README/pyproject MIT versus GPL-3.0 LICENSE and repository metadata). No third-party code or dependency incorporated.
 - Prepared [initial discovery report](../research/m1-technical-discovery.md) and [reproducible experimental plan](../tests/m1-experiment-plan.md), including installed game build identification (E00), independent vanilla controls and provisional experiments. Maintainer authorized a documentation branch and draft pull request, not implementation or merge.
 - No game build confirmed, executable run, game test performed, acceptance criterion passed or ADR approved. M1 remains in progress. Next: maintainer review and E00, E01, E02.
+
+## 2026-12-23 — First population prototype
+
+- Maintainer delegated technical decisions to the development partner and asked for an offline recreational mod, prioritizing a testable prototype over extended research.
+- Proposed a local Data Mod with a bounded +500 bonus to player slot 1 via an original XS rule appended to a local copy of installed Effects.xs. The original DAT is copied unmodified locally for explicit Data Mod selection. Housing is untouched; no existing technology, executable or security control is modified. The selected approach is provisional and build-dependent.
+- Added a standard-library Python installer, Windows launcher, rollback protections, test instructions and synthetic automated tests. Generated game data is excluded from Git.
+- Executed 12 synthetic installer tests successfully. No real game files or runtime were available; Windows UI, XS loading/compiler, normal unit production, actual effective cap, saved games and post-victory continuation remain unvalidated. The +500 grant is a diagnostic, not unlimited population.
+- Next: maintainer finishes current match, records exact in-game build, installs the local prototype, and compares ordinary training on a low vanilla cap and the enabled POC. No implementation merge or release claimed.
+
+## 2026-12-24 — Population POC v0.0.1 runtime result and v0.0.2 diagnostic
+
+- Maintainer supplied the game menu version: `101.103.57257.0 (#188329) 26249352` (Windows Steam). Local Data Mod v0.0.1 was selectable in a standard skirmish.
+- Runtime result: the population display reached 500/500 and an additional house did not allow another unit. The maintainer did not notice the activation message. Therefore the >500 acceptance criterion failed in this run; script loading is not established and the root cause remains unknown.
+- The next bounded probe replaces the direct XS resource write with the documented engine resource effect and explicit player-1 targeting. It reports rule activation plus resource 32 before, immediately after and later. This tests a different write path; it is not proof of unlimited population.
+- The v0.0.2 installer creates a separate local mod folder, preserving v0.0.1. All 13 synthetic installer tests passed, including preservation of the old mod folder. Real XS execution and effective cap remain unverified.
+- Next: disable v0.0.1, install/select v0.0.2, start a fresh offline skirmish with a low population cap, capture diagnostic messages and train beyond the configured cap if possible. Only after that succeeds, test actual unit production above 500. Post-victory continuation is still a separate, unresolved feature.
+
+## 2026-12-24 — Population ceiling exceeded; practical +10,000 target
+
+- Runtime evidence from two maintainer screenshots (build 188329, v0.0.2): the chat reported the rule active for P1, resource 32 before 25, immediately after 525, and delayed 525. Later the in-game HUD displayed 525/525 with numerous trained units. This confirms the original 500 ceiling is not an absolute engine limit for this supported effect path on the tested setup.
+- The initial reading of 25 also explains a possible flaw in the v0.0.1/v0.0.2 guard: if the game returns the configured cap of 500, the old `< 500` condition would skip the grant. The exact cause of the earlier failure remains unconfirmed.
+- The maintainer explicitly accepted a practical finite +10,000 cap increment instead of requiring a dynamic unlimited solution for immediate recreational use. Retain mathematically unlimited population as an unproven longer-term goal. No dynamic-growth code was published.
+- v0.0.3 uses the already demonstrated engine effect with +10,000 to the initialized cap, an updated reapplication guard, and immediate/delayed readbacks. It targets 10,500 for a configured cap of 500. No proprietary files are distributed, no housing/AI data or executable changed, and no multiplayer support is intended.
+- All 13 synthetic installer tests passed, including isolation of both older mod folders. The 10,000 increment itself, save/load, actual production at very high population, and performance remain unverified. Next: fresh offline P1 skirmish, configured cap 500, verify chat 500 -> 10,500 and train beyond 500 as practical. Post-victory feature remains unresolved.
+
+## 2026-12-24 — v0.0.3 +10,000 cap accepted at initialization
+
+- Maintainer screenshot of the newly installed v0.0.3 shows `FM v0.0.3: active for P1`, `cap before = 25`, `cap after = 10025` and HUD 12/15 in the Dark Age. This confirms immediate resource 32 readback of the requested +10,000 effect on the target build. The 12/15 HUD is consistent with the initial housing capacity; it does not itself establish a high effective production ceiling.
+- Delayed readback, actual unit production past 525 in v0.0.3, save/load persistence, and high-population performance remain open. No need to train 10,025 units just to check the effect; a practical test should exceed the previously observed 525 ceiling and verify normal housing and training. Continue M3 investigation independently; no claim of post-victory implementation.
+
+## 2026-12-24 — Population edition v1.0.0 preparation
+
+- Maintainer asked to finalize the population mod and publish a release. Scope is +10,000 spaces for P1 in an offline Windows Steam skirmish; beyond-victory remains for a separate future effort.
+- Kept v0.0.3 XS effect and control flow, updated version labels and local mod identity, added root Windows install/uninstall/status launchers, README, changelog, compatibility notes and decision record.
+- All 13 synthetic installer tests passed, including preservation of all three earlier prototypes. No additional in-game run of v1.0.0 was performed; the v0.0.2 production and v0.0.3 immediate readback observations remain the available runtime evidence. A full high-population test, save/load, other builds and M3 remain open.
