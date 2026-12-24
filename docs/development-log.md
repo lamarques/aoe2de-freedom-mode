@@ -52,3 +52,5 @@
 - Maintainer asked to finalize the population mod and publish a release. Scope is +10,000 spaces for P1 in an offline Windows Steam skirmish; beyond-victory remains for a separate future effort.
 - Kept v0.0.3 XS effect and control flow, updated version labels and local mod identity, added root Windows install/uninstall/status launchers, README, changelog, compatibility notes and decision record.
 - All 13 synthetic installer tests passed, including preservation of all three earlier prototypes. No additional in-game run of v1.0.0 was performed; the v0.0.2 production and v0.0.3 immediate readback observations remain the available runtime evidence. A full high-population test, save/load, other builds and M3 remain open.
+
+- Both foundation and population pull requests were merged into main. A narrowly scoped GitHub Actions release workflow is prepared for v1.0.0; it runs synthetic tests, assembles an allowlisted source-only ZIP and publishes the versioned release using the repository's built-in short-lived token. No additional authentication credentials or proprietary files are included.
