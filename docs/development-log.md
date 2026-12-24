@@ -17,3 +17,11 @@
 - Found an upstream AoE2ScenarioParser license discrepancy (README/pyproject MIT versus GPL-3.0 LICENSE and repository metadata). No third-party code or dependency incorporated.
 - Prepared [initial discovery report](../research/m1-technical-discovery.md) and [reproducible experimental plan](../tests/m1-experiment-plan.md), including installed game build identification (E00), independent vanilla controls and provisional experiments. Maintainer authorized a documentation branch and draft pull request, not implementation or merge.
 - No game build confirmed, executable run, game test performed, acceptance criterion passed or ADR approved. M1 remains in progress. Next: maintainer review and E00, E01, E02.
+
+## 2026-12-23 — First population prototype
+
+- Maintainer delegated technical decisions to the development partner and asked for an offline recreational mod, prioritizing a testable prototype over extended research.
+- Proposed a local Data Mod with a bounded +500 bonus to player slot 1 via an original XS rule appended to a local copy of installed Effects.xs. The original DAT is copied unmodified locally for explicit Data Mod selection. Housing is untouched; no existing technology, executable or security control is modified. The selected approach is provisional and build-dependent.
+- Added a standard-library Python installer, Windows launcher, rollback protections, test instructions and synthetic automated tests. Generated game data is excluded from Git.
+- Executed 12 synthetic installer tests successfully. No real game files or runtime were available; Windows UI, XS loading/compiler, normal unit production, actual effective cap, saved games and post-victory continuation remain unvalidated. The +500 grant is a diagnostic, not unlimited population.
+- Next: maintainer finishes current match, records exact in-game build, installs the local prototype, and compares ordinary training on a low vanilla cap and the enabled POC. No implementation merge or release claimed.

@@ -12,7 +12,7 @@ An independent, open-source project for Age of Empires II: Definitive Edition, d
 
 ## Status
 
-Pre-alpha / technical discovery. No playable mod, supported game build, installer or release exists yet. Neither feature has been validated. Initial target: Windows, Steam edition, offline single-player skirmishes.
+Pre-alpha / technical discovery. An [experimental population POC and local installer](poc/population/README.md) are available for maintainer testing. No game build is confirmed and neither feature is validated in the game. No public release exists. Initial target: Windows, Steam edition, offline single-player skirmishes.
 
 ## Documentation
 
