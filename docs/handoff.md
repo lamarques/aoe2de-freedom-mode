@@ -21,3 +21,5 @@ The maintainer approved releasing the practical +10,000 population edition as v1
 ## M3 continuation on `poc/victory-observer` (draft PR #3)
 
 Observer v0.0.2 initialization and five-second heartbeats were confirmed on build 188329. The maintainer then won legitimately, returned to the map, and reported no movement; the provided screenshots show no new observer messages. Standard XS continuation remains blocked; the actual internal state and callback behavior are not established. Do not request another full match for this observer. Investigate UI descriptors read-only using E22 in `research/m3-ui-discovery.md`; no executable modifications or new architecture are approved. Population v1.0.0 stays independent.
+
+E22 initial local descriptor inspection: `ButtonSpectate` is the return-to-map control; neither of the two relevant JSONs declares a resume binding. Do not redistribute the supplied descriptors. Final targeted identifier cross-reference is in `research/m3-ui-discovery.md`; no new match is required until a plausible supported mechanism has been identified.

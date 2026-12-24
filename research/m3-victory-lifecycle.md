@@ -129,3 +129,7 @@ same-session acceptance criterion. Native integration is deferred under
 ADR-003; no anti-cheat work, executable alterations or security bypass
 are authorized. If the supported UI and XS paths prove insufficient,
 seek developer documentation/support before proposing a new architecture.
+
+## E22 initial result — spectator control, no explicit resume binding
+
+Maintainer-provided local JSON inspection established that the return-to-map button is named `ButtonSpectate`, not a resume operation. Both victory and in-game-menu descriptors contain layout/visual state definitions but no explicit lifecycle action bindings; native handler ownership is an inference, not proven. See [E22 findings and final targeted cross-reference](m3-ui-discovery.md). No proprietary files are redistributed. No new playable code or repeat match is justified until a supported engine action is identified.
