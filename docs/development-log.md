@@ -54,3 +54,7 @@
 - All 13 synthetic installer tests passed, including preservation of all three earlier prototypes. No additional in-game run of v1.0.0 was performed; the v0.0.2 production and v0.0.3 immediate readback observations remain the available runtime evidence. A full high-population test, save/load, other builds and M3 remain open.
 
 - Both foundation and population pull requests were merged into main. A narrowly scoped GitHub Actions release workflow is prepared for v1.0.0; it runs synthetic tests, assembles an allowlisted source-only ZIP and publishes the versioned release using the repository's built-in short-lived token. No additional authentication credentials or proprietary files are included.
+
+## 2026-12-24 — Population edition v1.0.0 published
+
+- GitHub Actions run [51600148100](https://github.com/lamarques/aoe2de-freedom-mode/actions/runs/51600148100) succeeded. The public non-prerelease [v1.0.0](https://github.com/lamarques/aoe2de-freedom-mode/releases/tag/v1.0.0) contains the allowlisted installation ZIP and SHA256SUMS.txt. This distribution milestone is specific to the population-only edition; full M2/M3/M4 acceptance and high-population stress testing are not claimed.
