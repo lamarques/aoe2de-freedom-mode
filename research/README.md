@@ -22,3 +22,10 @@ Verify availability, documentation, license and behavior before relying on any t
 Record game build/version, platform, mod version, match setup, baseline, hypothesis, exact reproducible steps, expected and observed results, limitations and rollback. Keep original saves and installations intact; run offline. Prefer official mechanisms and reversible changes. Do not bypass anti-cheat or security controls.
 
 Suggested first task: obtain the installed game build and verify official modding capabilities against primary documentation. Record findings separately for both features. If a mechanism cannot meet acceptance criteria, mark it partial or infeasible instead of redefining success.
+
+## M1 discovery (draft)
+
+- [Initial technical discovery report](m1-technical-discovery.md)
+- [Reproducible Windows experiment plan](../tests/m1-experiment-plan.md)
+
+Documentary findings only. The installed build and experimental results remain pending.
