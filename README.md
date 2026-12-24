@@ -23,7 +23,7 @@ To disable, choose the default Data Mod. Close the game and run `uninstall.cmd` 
 ## Roadmap
 
 - Population expansion: first edition available; remaining validation and compatibility work tracked in the [roadmap](docs/roadmap.md).
-- Beyond victory: genuinely continue the same simulation after an acknowledged victory. **Not included in v1.0.0.**
+- Beyond victory: genuinely continue the same simulation after an acknowledged victory. **Not included in v1.0.0.** See the [independent victory observer](poc/victory/README.md) and [M3 investigation](research/m3-victory-lifecycle.md) on this experimental branch.
 
 ## Documentation
 

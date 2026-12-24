@@ -58,3 +58,10 @@
 ## 2026-12-24 — Population edition v1.0.0 published
 
 - GitHub Actions run [51600148100](https://github.com/lamarques/aoe2de-freedom-mode/actions/runs/51600148100) succeeded. The public non-prerelease [v1.0.0](https://github.com/lamarques/aoe2de-freedom-mode/releases/tag/v1.0.0) contains the allowlisted installation ZIP and SHA256SUMS.txt. This distribution milestone is specific to the population-only edition; full M2/M3/M4 acceptance and high-population stress testing are not claimed.
+
+## 2026-12-24 — M3 victory lifecycle investigation
+
+- Maintainer asked to proceed independently with genuine post-victory continuation. The published population edition and main remain unchanged by the diagnostic branch.
+- Rechecked developer XS reference and update 153015, 177723, 185872, 188329. Player activity, game time and engine turn can be observed. No documented operation was identified to continue a normal skirmish after acknowledged victory; the new sandbox-mode query is not a setter. The victory declaration function is not a resume API.
+- Created independent read-only Victory Observer v0.0.1, based on the proven local Data Mod packaging mechanism. It emits status bits, seconds, engine turn and invocation counter. No victory/player-state writes, population effect, AI change, executable modification or proprietary game-data distribution. Uses known slots P1/P2, with two-player startup guard.
+- Passed 28 synthetic installer/static tests: 13 population regressions and 15 observer checks. No actual XS compilation or game execution of the observer yet. Maintainer should install separately and record natural victory UI, before/after samples and whether move/build/train orders finish. M3 remains in progress; no continuation capability claimed.

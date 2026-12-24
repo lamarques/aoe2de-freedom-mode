@@ -75,3 +75,5 @@ __pycache__/
 *.aoe2spgame
 FreedomMode-Population*/
 .freedom-staging-*/
+
+FreedomMode-Victory-Observer*/
