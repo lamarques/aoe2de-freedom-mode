@@ -32,7 +32,7 @@ gap, not a conclusion about all possible engine implementations.
 
 ## First experiment
 
-See [Victory Observer v0.0.1](../poc/victory/README.md) for the executable
+See [Victory Observer v0.0.2](../poc/victory/README.md) for the executable
 probe, setup, diagnostic sample interpretation and UI/interaction
 acceptance tests. This is the E21 standard-skirmish observation path from
 the existing M1 experiment plan. Run a comparable vanilla control if
@@ -65,3 +65,67 @@ The maintainer observed legitimate AI resignation with structures remaining, sel
 ## Observer startup verified
 
 Maintainer screenshot evidence for v0.0.2: successful P1 initialization, two players, heartbeat 6 at 30 game seconds and 7 at 35 seconds, both players active (bits 3). This establishes ordinary scheduling and game-time readback in the real target build, not behavior after match completion. The next test uses this same match and compares the final naturally triggered victory with subsequent samples and actual command execution.
+
+## Validated observer — natural victory result (2026-12-24)
+
+The maintainer completed the same offline 1v1 conquest experiment with
+v0.0.2 verified running before victory. Screenshots show the game's
+original victory dialog, with return-to-map and leave-map choices, then
+the map with the opponent crossed out, remaining enemy structures, and
+23 selected human units. The maintainer attempted movement and reported
+no further movement. No post-victory FMV entries are visible in the
+provided screenshots.
+
+| Acceptance check | Result |
+| --- | --- |
+| Observer initialization and periodic execution before victory | Passed (runtime evidence) |
+| Legitimate victory and defeated opponent | Passed (runtime evidence) |
+| Return to the same map | Passed (runtime evidence) |
+| Movement after returning to the map | Failed (maintainer observation) |
+| Post-victory XS callbacks and game-clock progression | Not established; no visible new entries, chat may be hidden |
+| Construction/training after victory | Not established |
+| FR-002 genuine continuation | Not met |
+
+The observer was intentionally read-only; it did not attempt a resume.
+This demonstrates that the built-in return-to-map operation does not
+provide active gameplay on the tested build, even with the observer
+running before victory. It does not identify the exact internal state
+transition, prove that the XS scheduler stops, or prove all possible
+implementation paths impossible. Do not repeat a full match with
+v0.0.2. Standard XS continuation remains blocked pending a supported
+mechanism. The Population v1.0.0 release remains unchanged.
+
+## Next investigation — UI action discovery (read-only)
+
+The public WidgetUI guidance documents configurable UI collections and
+layout, not a general simulation-resume API. Inspect the installed
+build's UI descriptors (`widgetui` and, if present, `wpfg`) to discover
+whether the standard victory/return-to-map dialog exposes actions or
+bindings related to play state. Build 188329 also documents
+`xsUnsyncIsSandboxMode()` as a query for replay/campaign context only;
+there is no documented switch for normal skirmishes. The presence of
+a sandbox identifier alone would not demonstrate gameplay continuation.
+
+- [Siege Engineers WidgetUI tutorial](https://github.com/SiegeEngineers/widgetui-docs/wiki/Tutorial-and-Basics)
+- [WidgetUI JSON modding discussion](https://forums.ageofempires.com/t/widgetui-json-modding-support/65172)
+- [Developer update 188329](https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-188329/)
+- [Official replay/save guidance](https://support.ageofempires.com/hc/en-us/articles/9897722830100-Age-II-DE-Replays-on-PC)
+- [Community discussion of replay-to-save limitation](https://forums.ageofempires.com/t/unable-to-save-a-recorded-game-as-a-playable-file-and-then-play-from-it/64265)
+
+E22 (new read-only discovery step): run the filename/identifier
+inventory in [UI discovery instructions](m3-ui-discovery.md). No new
+match, mod installation, game executable inspection, patching or
+process access required. Only inspect relevant local descriptors and
+keep proprietary UI files outside GitHub. If a documented continuation
+action exists, plan a minimal offline experiment that preserves genuine
+victory. If descriptors only define appearance or delegate to fixed
+engine actions, record the limitation rather than equating a UI change
+with an engine-state change. Mere existence of action names is not
+evidence they can be invoked safely or after victory.
+
+Reopening saves, recreating a scenario from a recording, preventing
+resignation, and delayed or simulated victory do not satisfy the
+same-session acceptance criterion. Native integration is deferred under
+ADR-003; no anti-cheat work, executable alterations or security bypass
+are authorized. If the supported UI and XS paths prove insufficient,
+seek developer documentation/support before proposing a new architecture.

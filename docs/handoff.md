@@ -17,3 +17,7 @@ First deliverable: a discovery report with verified sources, candidate approache
 ## Current continuation (2026-12-24)
 
 The maintainer approved releasing the practical +10,000 population edition as v1.0.0. The v0.0.2 prototype reached 525/525; v0.0.3 read back 25 → 10,025. The release uses the same effect with version/packaging updates. Preserve remaining test caveats. Start the next independent effort with genuine post-victory continuation (M3); do not conflate it with simulated victory or preventing match termination. See the current release and development journal.
+
+## M3 continuation on `poc/victory-observer` (draft PR #3)
+
+Observer v0.0.2 initialization and five-second heartbeats were confirmed on build 188329. The maintainer then won legitimately, returned to the map, and reported no movement; the provided screenshots show no new observer messages. Standard XS continuation remains blocked; the actual internal state and callback behavior are not established. Do not request another full match for this observer. Investigate UI descriptors read-only using E22 in `research/m3-ui-discovery.md`; no executable modifications or new architecture are approved. Population v1.0.0 stays independent.

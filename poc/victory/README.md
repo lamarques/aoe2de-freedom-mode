@@ -84,3 +84,7 @@ python -m unittest discover -s tests -p 'test_*installer.py' -v
 installer/static checks). The observer's static XS call allowlist covers
 only observation, chat, and disabling its own startup rule. These do not
 verify real XS execution or continuation.
+
+## Runtime result — 2026-12-24
+
+Test A passed on build 188329. During Test B, legitimate victory and return to map were observed, but units did not resume movement. No post-victory observer entries were visible; actual scheduler state remains unconfirmed. Construction/training and clock progression were not independently established. The observer is not a continuation mod. No further full-match tests are required for this revision. See [M3 research](../../research/m3-victory-lifecycle.md) for the next investigation.
