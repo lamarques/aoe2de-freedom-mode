@@ -76,3 +76,9 @@
 
 - Maintainer screenshot confirms Population v1.0.0 runtime initialization (cap 25 -> 10,025); no Victory Observer marker. A subsequent screenshot of the Data Mod selector shows only Default and Population, not Victory Observer. Therefore the v0.0.2 observer runtime test has not been established. The reason may be the wrong installer, numeric profile or mod enablement; none is assumed proven.
 - Added clearly named root install/status/uninstall launchers for Victory Observer, retaining existing population launchers. Confirm exact local folder and enable the observer in the Mods manager, then perform the short startup test only.
+
+## 2026-12-24 — Victory Observer v0.0.2 startup validated
+
+- Maintainer screenshots confirm that both Population v1.0.0 and Victory Observer v0.0.2 are installed, and that the Victory Observer is selectable as a separate Data Mod.
+- Actual game chat shows `FMV v0.0.2: observer loaded for P1`, `player count = 2`, heartbeat 6 at game second 30, heartbeat 7 at second 35, and `active-player bits = 3`. The observer therefore initializes and runs repeatedly within a normal offline 1v1 match on build 188329. The screenshot at 35 seconds shows the game manually paused. Population HUD is 21/25, consistent with the isolated observer rather than the population expansion.
+- Next: resume the same match, defeat the genuine AI normally, capture victory and return-to-map UI, and compare last visible heartbeat/time and movement/construction/training acceptance after waiting. Post-victory callback execution and genuine continuation remain unverified.

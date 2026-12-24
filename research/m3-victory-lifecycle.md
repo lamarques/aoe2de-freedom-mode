@@ -61,3 +61,7 @@ claim a workaround that violates FR-002 is the requested feature.
 ## First run result and revised diagnostic (2026-12-24)
 
 The maintainer observed legitimate AI resignation with structures remaining, selected return to map, and could not issue orders. No FMV messages were noticed. This confirms failure of actual continuation on that run, but not the state of the observer or proof of engine scheduling behavior. The built-in return-to-map option is not sufficient on the tested build. v0.0.2 introduces a separate startup check and short heartbeat using the previously demonstrated P1 startup guard; test initial execution before another full match. No runtime mutation is introduced.
+
+## Observer startup verified
+
+Maintainer screenshot evidence for v0.0.2: successful P1 initialization, two players, heartbeat 6 at 30 game seconds and 7 at 35 seconds, both players active (bits 3). This establishes ordinary scheduling and game-time readback in the real target build, not behavior after match completion. The next test uses this same match and compares the final naturally triggered victory with subsequent samples and actual command execution.
