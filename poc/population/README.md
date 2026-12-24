@@ -1,7 +1,8 @@
-# Freedom Mode — Population POC 0.0.1
+# Freedom Mode — Population POC 0.0.2
 
 This is an experimental, locally built data mod for AoE2DE on Windows Steam.
-It is not a release and has not been loaded in the game yet. It tests a
+It is not a release. Version 0.0.1 was selectable in the game but failed
+to exceed 500 on build 188329. Version 0.0.2 is untested in the game. It tests a
 finite +500 bonus to the configured population ceiling for the fixed player
 slot 1. It does not implement unlimited growth or post-victory continuation.
 
@@ -16,17 +17,19 @@ slot 1. It does not implement unlimited growth or post-victory continuation.
    To get the game folder, use Steam > game Properties > Installed Files >
    Browse. The normal profile folder is under
    `%USERPROFILE%\Games\Age of Empires 2 DE\<numeric-profile>`.
-3. Start Steam and the game offline. Disable unrelated mods. In the in-game
-   Mods manager find **Freedom Mode - Population POC** in local/installed
+3. Start Steam and the game offline. Disable unrelated mods and the previous Freedom Mode POC. The new version
+   installs into a separate folder; it does not modify the old one. In the in-game
+   Mods manager find **Freedom Mode - Population v0.0.2** in local/installed
    mods. Enable/import local mods if needed, then restart the game if required.
 4. Start a *new* **single-player skirmish**, with the human in slot 1, one AI
    in slot 2, conquest victory, no cheats, and select **Freedom Mode -
-   Population POC** in the Data Mod picker (if it is recognized as a data mod).
+   Population v0.0.2** in the Data Mod picker (if it is recognized as a data mod).
    Do not select this mod in multiplayer; there is not yet a programmatic
    offline-mode guard. Never upload the generated folder as a mod.
-5. Look for the message `Freedom Mode POC: population bonus applied to P1`.
-   If the message appears, that establishes script execution, not functional
-   success. If the mod is not selectable or script errors occur, disable it
+5. Watch the chat immediately and after about 10 seconds of game time.
+   Record the four diagnostic messages (rule active, bonus before, bonus after,
+   delayed bonus). Save a screenshot if possible. The first marker establishes
+   rule execution, not functional success. If the mod is not selectable or script errors occur, disable it
    and report the symptoms. Do not overwrite the game's original files.
 
 Optional explicit paths:
@@ -46,6 +49,10 @@ generated folder, DAT, or modified Effects.xs.
 
 ## Minimal game test (5–15 minutes if comfortable)
 
+The target is build 188329 (version 101.103.57257.0). Start with a low
+configured cap so failure can be identified quickly. Do not spend another
+full match training 500 units before the diagnostic has been checked.
+
 - Record the full installed game version/build from Settings. In a new vanilla
   offline skirmish, choose an available low configured population limit
   (e.g. 25 or 50) to test quickly. Confirm ordinary training is blocked at
@@ -64,13 +71,28 @@ generated folder, DAT, or modified Effects.xs.
   population/performance are later separate tests. Do not use existing
   important saves for this prototype.
 
-The first probe is intentionally a one-time finite grant. It uses a guard
+### Interpret the diagnostics
+
+| Observation | Interpretation / next action |
+| --- | --- |
+| No markers seen | Rule execution is not established; verify script loading and chat visibility, then isolate the rule in a supported scenario or RMS if needed. |
+| Rule active; before and after both zero | Rule ran, but the effect did not change the resource. Test an alternative supported effect path. |
+| After increases by 500, delayed value returns to zero | Initialization or later engine processing may have overwritten the value; inspect timing. |
+| After/delayed increase by 500, ordinary training still blocked | The resource is changed, but the effective cap is not proven to follow it. Test another supported data-effect path. |
+| Finished unit above the configured low cap | Low-cap behavior confirmed; a separate test above 500 is still required. |
+
+The revised rule calls `xsEffectAmount(cModResource, 32, cAttributeAdd, 500.0, 1)`
+instead of `xsSetPlayerAttribute`. Explicit player targeting in the effect
+API is documented for build 185872. Reading the resource immediately and
+later helps distinguish script execution from effective cap behavior.
+
+The probe is intentionally a one-time finite grant. It uses a guard
 against repeated increments when the same bonus resource has already
 reached 500; this rule is not a guarantee of idempotence on unknown XS
 implementations and is not yet a save/load-compatible design. Housing,
 normal training, and actual outcome depend on game behavior. We have
 not verified that a copied vanilla DAT makes the engine load the local
-Effects.xs or that direct resource writes update the effective cap. If the
+Effects.xs or that this engine effect updates the effective cap. If the
 experiment fails, the next step is a supported scenario or data-effect
 diagnostic, not modifying the game executable.
 
@@ -86,7 +108,7 @@ py -3 install.py uninstall
 Confirm the numeric profile and removal. If the game has rewritten local
 metadata or extra files were added, automatic removal refuses to delete
 the folder. In that case use the game mod manager or manually move just
-the generated `FreedomMode-Population-POC` folder outside `mods/local`
+the generated `FreedomMode-Population-POC-v2` folder outside `mods/local`
 after closing the game. Original game files and other mods are untouched.
 Reinstall from the new local game data after a game update. Do not reuse
 the old DAT with an updated game.
@@ -97,10 +119,10 @@ the old DAT with an updated game.
 python -m unittest discover -s tests -p test_population_installer.py -v
 ```
 
-Twelve synthetic filesystem tests passed in the development environment:
+Thirteen synthetic filesystem tests passed in the development environment:
 copy/preserve source, safe removal, refusal to overwrite, refusal to
 delete modified/foreign/extra files, missing source, duplicate fragment,
-UTF-16 byte preservation, alternate data root and profile checks.
+UTF-16 byte preservation, alternate data root and profile checks, and preservation of the previous POC folder.
 The Windows process check, launch script, installed file layout, XS engine
 syntax/runtime and game UI have not been tested in the actual target environment.
 

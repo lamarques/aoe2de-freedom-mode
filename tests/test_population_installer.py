@@ -33,10 +33,22 @@ class LocalInstallerTests(unittest.TestCase):
         self.assertEqual(installer.install(self.game, self.profile), self.target)
         compiled = (self.target / installer.EFFECTS_REL).read_bytes()
         self.assertTrue(compiled.startswith(self.original))
-        self.assertIn(b"rule freedomModePopulationProbe", compiled)
+        self.assertIn(b"rule freedomModePopulationProbeV2", compiled)
+        self.assertIn(b"xsEffectAmount(cModResource, 32, cAttributeAdd, 500.0, 1)", compiled)
+        self.assertIn(b"FM v0.0.2: delayed bonus", compiled)
         self.assertEqual((self.target / installer.DAT_REL).read_bytes(), self.dat.read_bytes())
         self.assertEqual(self.script.read_bytes(), self.original)
         self.assertEqual(installer.manifest_for(self.target)["files"].keys(), set(installer.FILES))
+
+    def test_v2_leaves_previous_poc_intact(self):
+        previous = self.target.parent / "FreedomMode-Population-POC"
+        previous.mkdir(parents=True)
+        (previous / "sentinel.txt").write_text("v1")
+        installer.install(self.game, self.profile)
+        self.assertNotEqual(previous, self.target)
+        self.assertIn("v0.0.2", (self.target / "info.json").read_text())
+        installer.uninstall(self.profile)
+        self.assertEqual((previous / "sentinel.txt").read_text(), "v1")
 
     def test_uninstall_removes_only_verified_own_folder(self):
         installer.install(self.game, self.profile)

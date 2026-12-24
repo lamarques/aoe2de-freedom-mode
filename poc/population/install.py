@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 
-MOD_NAME = "FreedomMode-Population-POC"
+MOD_NAME = "FreedomMode-Population-POC-v2"
 MARKER = "freedom-mode.local.json"
 FRAGMENT = Path(__file__).with_name("freedom_population.xs")
 PROJECT = "aoe2de-freedom-mode"
@@ -24,7 +24,7 @@ DAT_NAME = "empires2_x2_p1.dat"
 EFFECTS_REL = Path("resources", "_common", "xs", "Effects.xs")
 DAT_REL = Path("resources", "_common", "dat", DAT_NAME)
 FILES = ("info.json", EFFECTS_REL.as_posix(), DAT_REL.as_posix())
-VERSION = "0.0.1-poc"
+VERSION = "0.0.2-poc"
 
 
 def sha256(path: Path) -> str:
@@ -182,8 +182,8 @@ def install(game_root: Path, profile: Path, *, fragment: str | None = None) -> P
         if sha256(source_xs) != source_hashes["Effects.xs"]:
             raise ValueError("Source Effects.xs changed while copying; retry after Steam finishes updating.")
         info = {"Author": "Freedom Mode (local build)", "CacheStatus": 0,
-                "Title": "Freedom Mode - Population POC",
-                "Description": "Experimental +500 bonus cap for player 1. Offline skirmish only. Do not upload."}
+                "Title": "Freedom Mode - Population v0.0.2",
+                "Description": "Diagnostic +500 bonus cap via engine effect for player 1. Offline skirmish only. Do not upload."}
         (stage / "info.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
         marker = {"project": PROJECT, "version": VERSION, "source_sha256": source_hashes,
                   "files": {name: sha256(stage / name) for name in FILES}}
@@ -270,7 +270,8 @@ def main() -> int:
                 print("Cancelled.")
                 return 0
             print(f"Installed: {install(game, profile)}")
-            print("Start the game OFFLINE, then select Freedom Mode - Population POC as Data Mod.")
+            print("Disable the previous Freedom Mode POC in the game Mods manager.")
+            print("Start the game OFFLINE, then select Freedom Mode - Population v0.0.2 as Data Mod.")
             print("Use player slot 1. If the marker is absent or normal gameplay breaks, disable the mod.")
         return 0
     except (OSError, ValueError, UnicodeError, subprocess.SubprocessError, EOFError) as error:
