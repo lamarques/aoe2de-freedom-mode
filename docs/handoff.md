@@ -25,3 +25,5 @@ Observer v0.0.2 initialization and five-second heartbeats were confirmed on buil
 E22 initial local descriptor inspection: `ButtonSpectate` is the return-to-map control; neither of the two relevant JSONs declares a resume binding. Do not redistribute the supplied descriptors. Final targeted identifier cross-reference is in `research/m3-ui-discovery.md`; no new match is required until a plausible supported mechanism has been identified.
 
 E22 final cross-reference confirmed only visible spectator/return-to-map identifiers; `wpfg` was missing at the installation root. No supported resume action identified. M3 is blocked, not completed. See `research/m3-next-gate.md`: seek supported developer guidance before considering any native implementation; no further maintainer match tests until a viable mechanism exists. Preserve the published population edition.
+
+Built-in offline player-switch hotkey test (proposed Ctrl+Shift+F1 and F3 if paused after victory) reported unsuccessful overall. Do not repeat without a new mechanism. M3 remains blocked pending developer guidance or separately authorized native feasibility investigation.

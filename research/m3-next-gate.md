@@ -79,3 +79,7 @@ The consulted code of conduct addresses fair play and game tampering
 in the context of undermining matches; it is not a grant of permission
 for offline native integration. No legal conclusion about general
 reverse-engineering rights is made here.
+
+## Additional negative result
+
+Maintainer tried the proposed built-in offline player-switch/retake-control hotkey check after victory and reported no success. Exact intermediate behavior is unreported. See the [hotkey evidence](m3-victory-lifecycle.md#native-hotkey-check--no-continuation-2026-12-24). No further gameplay retesting without a viable mechanism.

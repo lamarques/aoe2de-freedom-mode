@@ -137,3 +137,27 @@ Maintainer-provided local JSON inspection established that the return-to-map but
 ## E22 final cross-reference and disposition
 
 Targeted installed-build WidgetUI search shows spectator and return-to-map references only; no visible resume/continue/sandbox identifiers. Root-level `wpfg` does not exist on the tested installation (the command reported an error for that path). Search results do not prove absence of every possible internal interface. Supported XS and examined UI routes are blocked on current evidence; FR-002 is still unmet. [Next gate: developer guidance and native feasibility](m3-next-gate.md). No additional match or modification is warranted until a plausible supported mechanism exists.
+
+## Native hotkey check — no continuation (2026-12-24)
+
+The maintainer reported that the attempted built-in player-switch/pause
+hotkey procedure after victory did not work. The proposed procedure was
+to enable cheats in a new offline game, win normally, return to map,
+try Ctrl+Shift+F1 (P1), F3 if paused, and issue a movement order.
+The user reported a negative overall result; exact intermediate
+responses, cheat settings, clock progression, or perspective changes
+were not separately reported. Do not infer those details.
+
+Developer update 35584 introduced the single-player view-switch
+hotkey and documents that using it prevents achievement progression.
+A 2020 community report also describes player perspective switching
+without restored control after defeat. Neither is proof of the
+current victory-state implementation. The new negative result adds
+evidence against relying on those built-in controls for FR-002.
+
+- [Update 35584](https://www.ageofempires.com/news/aoe2de-update-35584/)
+- [Historical defeat/perspective report](https://forums.ageofempires.com/t/switching-through-player-civ-points-of-view-in-singleplayer-feature/81515)
+
+No repeat match or hotkey experiment is needed at this stage. Keep
+the research gate open; do not claim a native extension is possible
+or approved until its scope, permissions and mechanism are established.

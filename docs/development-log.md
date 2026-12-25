@@ -98,3 +98,7 @@
 
 - The maintainer ran the content cross-reference. Visible WidgetUI matches were spectator controls and return-to-map localization references. No searched resume/continue/sandbox identifiers were shown. Root-level `wpfg` was absent, generating a harmless read-only path error. Some rows were truncated; do not infer uninspected contents. No original game data or screenshots distributed.
 - The examined UI path and documented XS route lack an identified continuation operation. M3 remains blocked pending support/architecture clarification (FR-002 not met); exact native behavior and feasibility remain unknown. Prepared a developer-guidance question and next decision gate in `research/m3-next-gate.md`, not submitted. Native integration remains deferred; no security bypass or game executable changes. No additional gameplay test requested. Population v1.0.0 remains unaffected.
+
+## 2026-12-24 — Built-in retake-control hotkey check
+
+- Reviewed update 35584 and historical post-defeat perspective-switch report. Maintainer tried the proposed native offline hotkey procedure after victory and reported that it did not work. No individual intermediate responses were provided. This does not establish exact internal engine state, but no post-victory control was obtained. Stop repeating gameplay tests and proceed only through the M3 decision gate.
